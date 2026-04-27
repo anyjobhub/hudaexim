@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Brochure — HUDA EXIM | Premium Indian Agro Exporter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #020408; color: #e8edf4; min-height: 100vh; }
+    .container { max-width: 900px; margin: 0 auto; padding: 32px 24px; }
+
+    /* Cover Page */
+    .cover {
+      min-height: 420px;
+      background: linear-gradient(135deg, #050b12 0%, #0a1a30 60%, #0a3d3d 100%);
+      border: 1px solid rgba(201,162,39,0.2);
+      border-radius: 24px; padding: 48px;
+      margin-bottom: 32px;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cover::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .cover-logo { display: flex; align-items: center; gap: 14px; position: relative; }
+    .cover-logo-icon { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #c9a227, #f0d080); display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 0 30px rgba(201,162,39,0.3); }
+    .cover-logo .brand { font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 900; background: linear-gradient(135deg, #c9a227, #f0d080); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .cover-logo .sub { font-size: 10px; color: rgba(201,162,39,0.6); letter-spacing: 0.25em; text-transform: uppercase; }
+    .cover-headline { position: relative; }
+    .cover-headline h1 { font-family: 'Outfit', sans-serif; font-size: 46px; font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 16px; }
+    .cover-headline h1 span { background: linear-gradient(135deg, #c9a227, #f0d080); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .cover-headline p { color: rgba(255,255,255,0.55); font-size: 16px; max-width: 500px; line-height: 1.7; }
+    .cover-bottom { display: flex; justify-content: space-between; align-items: flex-end; position: relative; flex-wrap: wrap; gap: 16px; }
+    .cover-cert-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cover-cert { padding: 5px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; background: rgba(201,162,39,0.12); border: 1px solid rgba(201,162,39,0.3); color: #c9a227; }
+    .cover-year { font-family: 'Outfit', sans-serif; font-size: 12px; color: rgba(255,255,255,0.3); }
+
+    /* Section */
+    .section { margin-bottom: 28px; }
+    .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .section-label { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; background: rgba(201,162,39,0.1); border: 1px solid rgba(201,162,39,0.25); color: #c9a227; }
+    .section-title { font-family: 'Outfit', sans-serif; font-size: 26px; font-weight: 800; color: #fff; }
+    .section-title span { background: linear-gradient(135deg, #c9a227, #f0d080); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(201,162,39,0.4), transparent); margin: 24px 0; }
+
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+    @media(max-width: 600px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px; text-align: center; }
+    .stat-card .val { font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 900; background: linear-gradient(135deg, #c9a227, #f0d080); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .stat-card .lbl { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* Product cards */
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media(max-width: 600px) { .product-grid { grid-template-columns: 1fr; } }
+    .product-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; }
+    .product-emoji { font-size: 36px; margin-bottom: 12px; }
+    .product-name { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 16px; color: #fff; margin-bottom: 8px; }
+    .product-desc { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 12px; }
+    .product-tags { display: flex; flex-direction: column; gap: 4px; }
+    .product-tag { font-size: 11px; color: rgba(255,255,255,0.4); display: flex; align-items: center; gap: 6px; }
+    .product-tag::before { content: '→'; color: #c9a227; }
+
+    /* Certs */
+    .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media(max-width: 600px) { .cert-grid { grid-template-columns: 1fr; } }
+    .cert-card { display: flex; gap: 14px; padding: 16px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); align-items: flex-start; }
+    .cert-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .cert-code { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 15px; margin-bottom: 3px; }
+    .cert-desc { font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+    /* Markets */
+    .markets-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    @media(max-width: 600px) { .markets-grid { grid-template-columns: repeat(3, 1fr); } }
+    .market-item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); text-align: center; }
+    .market-flag { font-size: 22px; }
+    .market-name { font-size: 10px; color: rgba(255,255,255,0.55); font-weight: 600; line-height: 1.3; }
+
+    /* Why us */
+    .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media(max-width: 600px) { .why-grid { grid-template-columns: 1fr; } }
+    .why-item { display: flex; gap: 12px; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); }
+    .why-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; background: rgba(201,162,39,0.12); }
+    .why-title { font-weight: 700; font-size: 13px; color: #fff; margin-bottom: 3px; }
+    .why-desc { font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+    /* Process */
+    .process-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media(max-width: 600px) { .process-steps { grid-template-columns: 1fr; } }
+    .step { padding: 16px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); }
+    .step-num { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; color: #c9a227; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 6px; }
+    .step-title { font-weight: 700; font-size: 13px; color: #fff; margin-bottom: 4px; }
+    .step-desc { font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+    /* Contact CTA */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(201,162,39,0.12), rgba(201,162,39,0.04));
+      border: 1px solid rgba(201,162,39,0.2);
+      border-radius: 20px; padding: 36px 40px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+    }
+    .cta-section h2 { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .cta-section p { font-size: 13px; color: rgba(255,255,255,0.5); }
+    .cta-btn { display: inline-block; padding: 14px 32px; border-radius: 12px; background: linear-gradient(135deg, #c9a227, #f0d080); color: #020408; font-weight: 800; font-family: 'Outfit', sans-serif; font-size: 14px; text-decoration: none; letter-spacing: 0.05em; white-space: nowrap; }
+
+    /* Footer */
+    .doc-footer { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .doc-footer .company { font-family: 'Outfit', sans-serif; font-weight: 700; color: #c9a227; font-size: 14px; }
+    .doc-footer .detail { font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 3px; }
+    .print-btn { display: inline-block; padding: 8px 18px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.6); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+
+    @media print {
+      body { background: white; color: #111; }
+      .cover { background: linear-gradient(135deg, #0a3d3d, #041f1f) !important; }
+      .stat-card, .product-card, .cert-card, .market-item, .why-item, .step { border-color: #ddd; background: #f9f9f9; }
+      .cta-section { background: #fff8e7; border-color: #c9a227; }
+      .print-btn, .cta-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Cover -->
+  <div class="cover">
+    <div class="cover-logo">
+      <div class="cover-logo-icon">🌐</div>
+      <div>
+        <div class="brand">HUDA EXIM</div>
+        <div class="sub">Global Trade Partner</div>
+      </div>
+    </div>
+    <div class="cover-headline">
+      <h1>Exporting India's Finest<br/><span>Agro Products</span> Worldwide</h1>
+      <p>Premium agricultural commodities sourced from India's finest growing regions — supplied to buyers in USA, UK, UAE, Saudi Arabia, Europe, and beyond with full compliance documentation and quality assurance.</p>
+    </div>
+    <div class="cover-bottom">
+      <div class="cover-cert-row">
+        <span class="cover-cert">✓ APEDA Registered</span>
+        <span class="cover-cert">✓ IEC Certified</span>
+        <span class="cover-cert">✓ FSSAI Licensed</span>
+        <span class="cover-cert">✓ GSTIN Registered</span>
+      </div>
+      <div class="cover-year">Company Brochure 2025 | contact@hudaexim.com</div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card"><div class="val">50+</div><div class="lbl">Global Clients</div></div>
+    <div class="stat-card"><div class="val">10+</div><div class="lbl">Countries</div></div>
+    <div class="stat-card"><div class="val">100+</div><div class="lbl">Shipments</div></div>
+    <div class="stat-card"><div class="val">24hr</div><div class="lbl">Response Time</div></div>
+  </div>
+
+  <!-- About -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Who We Are</span>
+    </div>
+    <div class="section-title" style="margin-bottom:14px">About <span>HUDA EXIM</span></div>
+    <p style="color:rgba(255,255,255,0.6);font-size:14px;line-height:1.8;max-width:700px">
+      HUDA EXIM is an APEDA-registered Indian export company based in Andhra Pradesh, specializing in high-quality agricultural commodities.
+      We help global buyers — importers, distributors, bulk buyers, and private label clients — source premium Indian produce through
+      reliable procurement, strict quality control, professional packaging, and timely international shipment.
+      Our mission: long-term trade partnerships built on trust, transparency, and consistent excellence.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Products -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">What We Export</span>
+    </div>
+    <div class="section-title" style="margin-bottom:18px">Our <span>Products</span></div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-emoji">🌶️</div>
+        <div class="product-name">Dry Red Chillies</div>
+        <div class="product-desc">Export-grade chillies in multiple varieties. Strong aroma, rich color, moisture-controlled packaging for global spice markets.</div>
+        <div class="product-tags">
+          <div class="product-tag">S4, S5, S6, Teja, Byadgi grades</div>
+          <div class="product-tag">Moisture ≤ 12%</div>
+          <div class="product-tag">ASTA 80–160 color units</div>
+          <div class="product-tag">Min: 1 Metric Ton</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-emoji">🧅</div>
+        <div class="product-name">Dehydrated Onion Flakes</div>
+        <div class="product-desc">Long shelf life, natural flavor, versatile application in soups, ready meals, snacks, and food processing industries worldwide.</div>
+        <div class="product-tags">
+          <div class="product-tag">Flakes, Powder, Granules</div>
+          <div class="product-tag">Moisture ≤ 6%</div>
+          <div class="product-tag">ISO 22000 · Halal</div>
+          <div class="product-tag">Min: 1 Metric Ton</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-emoji">☕</div>
+        <div class="product-name">Premium Coffee Beans</div>
+        <div class="product-desc">Single-origin South Indian beans. Arabica, Robusta, Monsoon Malabar. SCA score 82–88. EU ochratoxin compliant.</div>
+        <div class="product-tags">
+          <div class="product-tag">Arabica AA, Robusta, Malabar</div>
+          <div class="product-tag">SCA Score 82–88 pts</div>
+          <div class="product-tag">Washed / Natural / Honey</div>
+          <div class="product-tag">Min: 500 kg</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Certifications -->
+  <div class="section">
+    <div class="section-header"><span class="section-label">Verified & Compliant</span></div>
+    <div class="section-title" style="margin-bottom:18px">Our <span>Certifications</span></div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(0,212,255,0.12)">🛡️</div>
+        <div>
+          <div class="cert-code" style="color:#00d4ff">APEDA</div>
+          <div class="cert-desc">Agricultural & Processed Food Products Export Development Authority — Government of India authorized exporter registration.</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(201,162,39,0.12)">🌐</div>
+        <div>
+          <div class="cert-code" style="color:#c9a227">IEC</div>
+          <div class="cert-desc">Import Export Code issued by DGFT (Ministry of Commerce) — mandatory for all legal export operations from India.</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(0,255,136,0.1)">🏅</div>
+        <div>
+          <div class="cert-code" style="color:#00ff88">FSSAI</div>
+          <div class="cert-desc">Food Safety and Standards Authority of India license — confirms compliance with food safety regulations for processing and export.</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(224,123,42,0.12)">📄</div>
+        <div>
+          <div class="cert-code" style="color:#e07b2a">GSTIN</div>
+          <div class="cert-desc">Active GST registration under Indian tax laws — all export invoices, refunds, and documentation are GSTIN compliant.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Markets -->
+  <div class="section">
+    <div class="section-header"><span class="section-label">Where We Ship</span></div>
+    <div class="section-title" style="margin-bottom:18px">Global <span>Export Markets</span></div>
+    <div class="markets-grid">
+      <div class="market-item"><div class="market-flag">🇺🇸</div><div class="market-name">United States</div></div>
+      <div class="market-item"><div class="market-flag">🇬🇧</div><div class="market-name">United Kingdom</div></div>
+      <div class="market-item"><div class="market-flag">🇦🇪</div><div class="market-name">UAE</div></div>
+      <div class="market-item"><div class="market-flag">🇸🇦</div><div class="market-name">Saudi Arabia</div></div>
+      <div class="market-item"><div class="market-flag">🇩🇪</div><div class="market-name">Germany</div></div>
+      <div class="market-item"><div class="market-flag">🇨🇦</div><div class="market-name">Canada</div></div>
+      <div class="market-item"><div class="market-flag">🇸🇬</div><div class="market-name">Singapore</div></div>
+      <div class="market-item"><div class="market-flag">🇦🇺</div><div class="market-name">Australia</div></div>
+      <div class="market-item"><div class="market-flag">🇳🇱</div><div class="market-name">Netherlands</div></div>
+      <div class="market-item"><div class="market-flag">🇿🇦</div><div class="market-name">South Africa</div></div>
+    </div>
+    <p style="font-size:12px;color:rgba(255,255,255,0.35);margin-top:12px;text-align:center">
+      Ports: Chennai · Krishnapatnam · Vizag &nbsp;|&nbsp; FOB / CIF / C&amp;F &nbsp;|&nbsp; FCL / LCL / Air Freight
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Why us -->
+  <div class="section">
+    <div class="section-header"><span class="section-label">Our Advantage</span></div>
+    <div class="section-title" style="margin-bottom:18px">Why Choose <span>HUDA EXIM</span></div>
+    <div class="why-grid">
+      <div class="why-item"><div class="why-icon">🔬</div><div><div class="why-title">Lab-Verified Quality</div><div class="why-desc">Third-party testing for moisture, purity, and microbiology. Full COA with every shipment.</div></div></div>
+      <div class="why-item"><div class="why-icon">💰</div><div><div class="why-title">Farm-Gate Pricing</div><div class="why-desc">Direct procurement from farmers eliminates middlemen — delivering maximum value for buyers.</div></div></div>
+      <div class="why-item"><div class="why-icon">📦</div><div><div class="why-title">Flexible Packaging</div><div class="why-desc">Standard PP/HDPE bags, vacuum packs, private label, FIBC big bags — as per buyer specification.</div></div></div>
+      <div class="why-item"><div class="why-icon">⏰</div><div><div class="why-title">On-Time Every Time</div><div class="why-desc">Committed timelines. Zero late shipments. Agreed dispatch dates are non-negotiable.</div></div></div>
+      <div class="why-item"><div class="why-icon">📋</div><div><div class="why-title">Full Documentation</div><div class="why-desc">Phytosanitary, COO, COA, B/L, Invoice, Packing List — all prepared and shared promptly.</div></div></div>
+      <div class="why-item"><div class="why-icon">💬</div><div><div class="why-title">24hr Response</div><div class="why-desc">Dedicated export manager. Fast, clear communication from inquiry to delivery.</div></div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Process -->
+  <div class="section">
+    <div class="section-header"><span class="section-label">How It Works</span></div>
+    <div class="section-title" style="margin-bottom:18px">Our <span>Export Process</span></div>
+    <div class="process-steps">
+      <div class="step"><div class="step-num">Step 01</div><div class="step-title">Send Inquiry</div><div class="step-desc">Share your product, quantity, destination, and specifications via email, WhatsApp, or our website form.</div></div>
+      <div class="step"><div class="step-num">Step 02</div><div class="step-title">Receive Quote</div><div class="step-desc">Within 24 hours receive a detailed price quotation, specs, and shipping options.</div></div>
+      <div class="step"><div class="step-num">Step 03</div><div class="step-title">Confirm Order</div><div class="step-desc">Review, confirm, and sign Proforma Invoice. Payment terms mutually agreed.</div></div>
+      <div class="step"><div class="step-num">Step 04</div><div class="step-title">QC & Packaging</div><div class="step-desc">Products quality-checked, packed to spec, and all documents prepared.</div></div>
+      <div class="step"><div class="step-num">Step 05</div><div class="step-title">Shipment</div><div class="step-desc">Cargo dispatched. B/L and shipping papers shared immediately after loading.</div></div>
+      <div class="step"><div class="step-num">Step 06</div><div class="step-title">Delivery Support</div><div class="step-desc">Real-time tracking, customs support, and prompt response until safe arrival.</div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CTA -->
+  <div class="cta-section" style="margin-bottom:28px">
+    <div>
+      <h2>Ready to Source from India?</h2>
+      <p>Get your customised export quotation within 24 hours. No obligation.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end">
+      <a href="/#contact" class="cta-btn">Request a Quote →</a>
+      <p style="font-size:11px;color:rgba(255,255,255,0.3);text-align:right">
+        📞 +91 83408 85853 &nbsp;|&nbsp; ✉ contact@hudaexim.com
+      </p>
+    </div>
+  </div>
+
+  <!-- Document footer -->
+  <div class="doc-footer">
+    <div>
+      <div class="company">HUDA EXIM — Global Trade Partner</div>
+      <div class="detail">
+        D.No 2-1, Lagadapadu Village, Pedakurapadu Mandal, Palnadu Dist, Andhra Pradesh – 522402, India<br/>
+        📞 +91 83408 85853 &nbsp;·&nbsp; ✉ contact@hudaexim.com &nbsp;·&nbsp; 🌐 hudaexim.com
+      </div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨 Print / Save PDF</button>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dehydrated Onion Flakes Spec Sheet — HUDA EXIM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #020408; color: #e8edf4; min-height: 100vh; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 32px;
+      background: linear-gradient(135deg, rgba(13,21,32,0.95), rgba(8,15,24,1));
+      border: 1px solid rgba(224,123,42,0.2); border-radius: 20px; margin-bottom: 28px;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-icon { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #c9a227, #f0d080); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .logo-text .brand { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 900; color: #fff; }
+    .logo-text .sub { font-size: 10px; color: rgba(201,162,39,0.7); letter-spacing: 0.2em; text-transform: uppercase; }
+    .doc-info { text-align: right; }
+    .doc-info .doc-title { font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700; color: #e07b2a; text-transform: uppercase; letter-spacing: 0.1em; }
+    .doc-info .doc-no { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 4px; }
+    .hero-band {
+      background: linear-gradient(135deg, rgba(224,123,42,0.12), rgba(224,123,42,0.04));
+      border: 1px solid rgba(224,123,42,0.2); border-radius: 16px; padding: 28px 32px; margin-bottom: 24px;
+      display: flex; align-items: center; gap: 24px;
+    }
+    .hero-emoji { font-size: 56px; }
+    .hero-band h1 { font-family: 'Outfit', sans-serif; font-size: 32px; font-weight: 900; color: #fff; }
+    .hero-band .sub { color: rgba(255,255,255,0.5); font-size: 14px; margin-top: 6px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .badge { padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; background: rgba(224,123,42,0.12); border: 1px solid rgba(224,123,42,0.3); color: #e07b2a; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    @media(max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; }
+    .card-title { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 14px; color: #e07b2a; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .card-title::before { content: ''; display: inline-block; width: 3px; height: 14px; border-radius: 2px; background: linear-gradient(to bottom, #e07b2a, #f5a855); }
+    .spec-table { width: 100%; border-collapse: collapse; }
+    .spec-table tr { border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .spec-table tr:last-child { border-bottom: none; }
+    .spec-table tr:hover { background: rgba(224,123,42,0.04); }
+    .spec-table td { padding: 10px 8px; font-size: 13px; }
+    .spec-table td:first-child { color: rgba(255,255,255,0.5); width: 55%; }
+    .spec-table td:last-child { color: #f5a855; font-weight: 600; text-align: right; }
+    .grade-item { display: flex; gap: 16px; padding: 14px; background: rgba(224,123,42,0.06); border: 1px solid rgba(224,123,42,0.15); border-radius: 12px; margin-bottom: 10px; }
+    .grade-item:last-child { margin-bottom: 0; }
+    .grade-tag { min-width: 70px; padding: 4px 10px; border-radius: 8px; text-align: center; background: rgba(224,123,42,0.15); color: #e07b2a; font-weight: 700; font-size: 12px; align-self: flex-start; }
+    .grade-name { font-weight: 700; font-size: 14px; color: #fff; margin-bottom: 4px; }
+    .grade-desc { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+    .pkg-list { list-style: none; }
+    .pkg-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 13px; color: rgba(255,255,255,0.65); border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .pkg-list li:last-child { border-bottom: none; }
+    .pkg-list li::before { content: '✓'; color: #e07b2a; font-weight: 700; flex-shrink: 0; }
+    .cert-items { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cert-item { padding: 8px 16px; border-radius: 10px; font-size: 12px; font-weight: 700; border: 1px solid rgba(0,255,136,0.25); color: #00ff88; background: rgba(0,255,136,0.06); }
+    .micro-items { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .micro-item { padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); }
+    .micro-item .label { font-size: 10px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.1em; }
+    .micro-item .value { font-weight: 700; font-size: 14px; color: #f5a855; margin-top: 4px; }
+    .footer { margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.07); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-left .company { font-family: 'Outfit', sans-serif; font-weight: 700; color: #c9a227; }
+    .footer-left .detail { font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 4px; }
+    .cta-btn { display: inline-block; padding: 12px 28px; border-radius: 12px; background: linear-gradient(135deg, #c9a227, #f0d080); color: #020408; font-weight: 700; font-family: 'Outfit', sans-serif; font-size: 13px; text-decoration: none; letter-spacing: 0.05em; }
+    .print-btn { display: inline-block; padding: 10px 20px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.6); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; margin-right: 10px; }
+    @media print {
+      body { background: white; color: #111; }
+      .card { border-color: #ddd; background: #f9f9f9; }
+      .hero-band { background: #fff5ec; border-color: #e07b2a; }
+      .spec-table td:last-child { color: #8a5a1f; }
+      .cert-item { border-color: #0a3d3d; color: #0a3d3d; background: #e8f5f5; }
+      .print-btn, .cta-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">🌐</div>
+      <div class="logo-text">
+        <div class="brand">HUDA EXIM</div>
+        <div class="sub">Global Trade Partner</div>
+      </div>
+    </div>
+    <div class="doc-info">
+      <div class="doc-title">Product Spec Sheet</div>
+      <div class="doc-no">Ref: HE-DOF-2025-002 | Rev. 2.0</div>
+    </div>
+  </div>
+
+  <div class="hero-band">
+    <div class="hero-emoji">🧅</div>
+    <div>
+      <h1>Dehydrated Onion Flakes</h1>
+      <div class="sub">Export Grade | Maharashtra & Rajasthan, India | APEDA Certified</div>
+      <div class="badges">
+        <span class="badge">✓ APEDA Registered</span>
+        <span class="badge">✓ FSSAI Licensed</span>
+        <span class="badge">✓ Halal Certified</span>
+        <span class="badge">✓ ISO 22000 Compliant</span>
+        <span class="badge">Min Order: 1 MT</span>
+        <span class="badge">Shelf Life: 24 Months</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick stats -->
+  <div class="micro-items" style="margin-bottom:20px">
+    <div class="micro-item"><div class="label">Moisture Content</div><div class="value">≤ 6%</div></div>
+    <div class="micro-item"><div class="label">Shelf Life</div><div class="value">24 Months</div></div>
+    <div class="micro-item"><div class="label">Min. Order Qty</div><div class="value">1 MT</div></div>
+    <div class="micro-item"><div class="label">HS Code</div><div class="value">0712 20 00</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Technical Specifications</div>
+      <table class="spec-table">
+        <tr><td>Moisture Content</td><td>≤ 6%</td></tr>
+        <tr><td>Ash Content</td><td>≤ 5%</td></tr>
+        <tr><td>Particle Size (Flakes)</td><td>3×3 mm to 5×5 mm</td></tr>
+        <tr><td>Particle Size (Powder)</td><td>80–100 mesh</td></tr>
+        <tr><td>Sulfur Dioxide (SO₂)</td><td>≤ 100 ppm</td></tr>
+        <tr><td>Total Plate Count</td><td>≤ 1,00,000 CFU/g</td></tr>
+        <tr><td>E. coli</td><td>Absent in 1g</td></tr>
+        <tr><td>Salmonella</td><td>Absent in 25g</td></tr>
+        <tr><td>Color</td><td>White to Cream</td></tr>
+        <tr><td>Odor &amp; Flavor</td><td>Characteristic onion aroma</td></tr>
+        <tr><td>Shelf Life</td><td>24 months</td></tr>
+        <tr><td>HS Code</td><td>0712 20 00</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">Packaging Options</div>
+      <ul class="pkg-list">
+        <li>PP woven bags: 10 kg, 25 kg with moisture barrier</li>
+        <li>HDPE food-grade bags with inner liner</li>
+        <li>Vacuum nitrogen-flushed pouches for retail</li>
+        <li>Custom private label packs (500g, 1 kg)</li>
+        <li>Bulk 250 kg FIBC big bags on request</li>
+        <li>Moisture-proof export packaging per spec</li>
+      </ul>
+      <div style="margin-top:20px">
+        <div class="card-title">Port & Transit</div>
+        <p style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.6">
+          Nhava Sheva (Mumbai) · Chennai · Krishnapatnam<br/>
+          UAE/KSA: 12–18 days · EU: 20–28 days · USA: 25–35 days
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title">Product Grades & Forms</div>
+    <div class="grade-item">
+      <div class="grade-tag">Flakes</div>
+      <div>
+        <div class="grade-name">White Onion Flakes — 3×3mm to 5×5mm</div>
+        <div class="grade-desc">Color: white to light cream. Moisture ≤ 6%. Premium grade for food retail, hotel &amp; restaurant supply, and high-volume seasoning blends.</div>
+      </div>
+    </div>
+    <div class="grade-item">
+      <div class="grade-tag">Pink</div>
+      <div>
+        <div class="grade-name">Pink / Red Onion Flakes — 3×5mm</div>
+        <div class="grade-desc">Pinkish-red color with stronger flavor profile, moisture ≤ 6%. Preferred for marinades, dipping sauces, sausage seasoning, and premium spice mixes.</div>
+      </div>
+    </div>
+    <div class="grade-item">
+      <div class="grade-tag">Powder</div>
+      <div>
+        <div class="grade-name">Onion Powder — 80–100 Mesh</div>
+        <div class="grade-desc">Moisture ≤ 5%, highly soluble. Used in fast food seasoning, ready meal flavoring, snack coatings, and industrial food processing applications.</div>
+      </div>
+    </div>
+    <div class="grade-item">
+      <div class="grade-tag">Granules</div>
+      <div>
+        <div class="grade-name">Onion Granules — 2×2mm</div>
+        <div class="grade-desc">Free-flowing, moisture ≤ 6%. Ideal for dry soup mixes, bouillon cubes, ready-to-cook products, and convenience food manufacturing.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:32px">
+    <div class="card-title">Certifications & Standards</div>
+    <div class="cert-items">
+      <span class="cert-item">✓ APEDA Registered</span>
+      <span class="cert-item">✓ FSSAI Licensed</span>
+      <span class="cert-item">✓ IEC Certified</span>
+      <span class="cert-item">✓ Halal Certified</span>
+      <span class="cert-item">✓ ISO 22000 Compliant</span>
+      <span class="cert-item">✓ Certificate of Origin</span>
+      <span class="cert-item">✓ COA — Lab Analysis</span>
+      <span class="cert-item">✓ GSTIN Registered</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">
+      <div class="company">HUDA EXIM — Global Trade Partner</div>
+      <div class="detail">
+        D.No 2-1, Lagadapadu Village, Pedakurapadu Mandal, Palnadu Dist, AP – 522402, India<br/>
+        📞 +91 83408 85853 &nbsp;|&nbsp; ✉ contact@hudaexim.com &nbsp;|&nbsp; 🌐 hudaexim.com
+      </div>
+    </div>
+    <div>
+      <button class="print-btn" onclick="window.print()">🖨 Print / Save PDF</button>
+      <a href="/#contact" class="cta-btn">Request Quote →</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
